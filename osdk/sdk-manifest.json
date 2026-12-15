@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-resource-flow-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiResourceFlow",
+  "ontologySha256": "5c726cb7bee1708953ed6c488436cd0de83741577013e910a074dd9c797a6597",
+  "ontologyMetadataSha256": "2a810e3112091ad22b31c23ddcfcd137268352b5d6680a29841d9c7f437debac",
+  "sdkTreeSha256": "b0bd1c98a167eca42b8a41d957b9ab6d9b7fa865a384902ccfe9e91f2d57ef5e",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "41c129ce08f2100bf0dfd21d6c1d0cd341065c6bb4a0474c93f49ea8ed43593b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cf0619fc0644e2faf02a65a60b989bf2cdb0734dad1a0b03dfc88349faa7410a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "718ca260c4a56ffff3c86ba5769bf7d45aac26a64fdb7cbe6f2ed5a235c15072"
+    },
+    {
+      "path": "sdk/ontology/actions/appendJournalEntry.ts",
+      "sha256": "58b7fd8425242d7b0eb54a8b664ad0e2edd545717ae3784c123a9997759c185a"
+    },
+    {
+      "path": "sdk/ontology/actions/captureGraphSnapshot.ts",
+      "sha256": "920cc8f8aeaf0fa7289d3e8dca9b43529265799cc48102aa192233906ed4a6bf"
+    },
+    {
+      "path": "sdk/ontology/actions/flagAnomaly.ts",
+      "sha256": "0790854c47bdca8fd663b61fd1f2ded9421326336ef16013db4715c6ce392c47"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKotobaSchema.ts",
+      "sha256": "f6956b5afa093b3989243add5fd6d2e08d4bbe08acfe2d46db23b68615bc1064"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveAnomaly.ts",
+      "sha256": "0667df7d2f611db888d1a79b740092b6c6d32cce5341a6d83d794c8fc7e6a542"
+    },
+    {
+      "path": "sdk/ontology/actions/updateNodeStatus.ts",
+      "sha256": "d4a6ad66ed20cdc7e9b43bde8f18daf9eadb273053b1d5c49760c64dbf859cf5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1a1a75b42304d9f339b0f948320ea4aef016dad209e914f49db549a3f67bfb19"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f098f03b9dfcc5bd0f4a5f0ebee2aac88cb72f608d9063d84f3374be1a25e320"
+    },
+    {
+      "path": "sdk/ontology/objects/AnomalyEvent.ts",
+      "sha256": "abc453ad507fb317c9f8036d3b04046710ea56ff0975cb4c27ff5107101984ed"
+    },
+    {
+      "path": "sdk/ontology/objects/GraphSnapshot.ts",
+      "sha256": "f7aca7903d2166b2614e45d75ebd53e973a1ec0a1406d8e784732bf9554efe51"
+    },
+    {
+      "path": "sdk/ontology/objects/JournalEntry.ts",
+      "sha256": "5c53336d8fb2ec3fd53d88ead7c7d82fed3bb8cc6cef25bbe056ec4d3fa09808"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaRegistryEntry.ts",
+      "sha256": "6469ebd982997cb8e54b87f71812bdb5a96ec77e79d2a5930b3bf65b730c3678"
+    },
+    {
+      "path": "sdk/ontology/objects/ResourceFlowNode.ts",
+      "sha256": "57d63918d8ddab92c0a5eb8638e5340bfbe9c88027286ee57d9be572a9cca488"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyChainEdge.ts",
+      "sha256": "a7431451da07e800970fb42c72f83a59907cc93725258fab00a98aba888273f4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
