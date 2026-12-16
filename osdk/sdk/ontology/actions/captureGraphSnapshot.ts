@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureGraphSnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capturedAt: {
+      displayName: 'CapturedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,11 +59,11 @@ export namespace captureGraphSnapshot {
       nullable: false;
       type: 'string';
     };
-    graphFormat: {
-      displayName: 'GraphFormat';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'boolean';
     };
     nodeCount: {
       displayName: 'NodeCount';
@@ -59,14 +71,20 @@ export namespace captureGraphSnapshot {
       nullable: false;
       type: 'integer';
     };
-    snapshotTimestamp: {
-      displayName: 'SnapshotTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    storageUri: {
-      displayName: 'StorageUri';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    snapshotDigest: {
+      displayName: 'SnapshotDigest';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,9 +104,13 @@ export namespace captureGraphSnapshot {
   };
 
   /**
-   * Create a point-in-time snapshot of the current resource flow graph state.
+   * Captures an immutable point-in-time snapshot of the entire resource flow graph for provenance.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly edgeCount: ActionParam.PrimitiveType<'integer'>;
@@ -101,13 +123,15 @@ export namespace captureGraphSnapshot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphFormat?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly snapshotTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly storageUri?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly snapshotDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace captureGraphSnapshot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a point-in-time snapshot of the current resource flow graph state.
+     * Captures an immutable point-in-time snapshot of the entire resource flow graph for provenance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureGraphSnapshot.Params,
@@ -132,29 +156,32 @@ export namespace captureGraphSnapshot {
 }
 
 /**
- * Create a point-in-time snapshot of the current resource flow graph state.
+ * Captures an immutable point-in-time snapshot of the entire resource flow graph for provenance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} edgeCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [graphFormat]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
  * @param {ActionParam.PrimitiveType<"integer">} nodeCount
- * @param {ActionParam.PrimitiveType<"timestamp">} snapshotTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [storageUri]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [snapshotDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface captureGraphSnapshot extends ActionDefinition<captureGraphSnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureGraphSnapshot';
-    description: 'Create a point-in-time snapshot of the current resource flow graph state.';
+    description: 'Captures an immutable point-in-time snapshot of the entire resource flow graph for provenance.';
     displayName: 'Capture Graph Snapshot';
     modifiedEntities: {
       GraphSnapshot: {

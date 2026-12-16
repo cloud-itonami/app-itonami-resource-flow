@@ -17,16 +17,20 @@ import type {
 
 export namespace SupplyChainEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'flowVelocity'
+    | 'flowRateTonsPerDay'
     | 'governanceStatus'
-    | 'isBottleneck'
+    | 'lastFlowUpdate'
+    | 'materialType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskScore'
     | 'sourceNodeId'
     | 'targetNodeId'
-    | 'transferVolumeTons'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,6 +40,12 @@ export namespace SupplyChainEdge {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +73,9 @@ export namespace SupplyChainEdge {
     /**
      *   property status: active
      *
-     *   display name: 'FlowVelocity'
+     *   display name: 'FlowRateTonsPerDay'
      */
-    readonly flowVelocity: $PropType['double'] | undefined;
+    readonly flowRateTonsPerDay: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +85,33 @@ export namespace SupplyChainEdge {
     /**
      *   property status: active
      *
-     *   display name: 'IsBottleneck'
+     *   display name: 'LastFlowUpdate'
      */
-    readonly isBottleneck: $PropType['boolean'] | undefined;
+    readonly lastFlowUpdate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaterialType'
+     */
+    readonly materialType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -90,12 +124,6 @@ export namespace SupplyChainEdge {
      *   display name: 'TargetNodeId'
      */
     readonly targetNodeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TransferVolumeTons'
-     */
-    readonly transferVolumeTons: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -138,7 +166,7 @@ export interface SupplyChainEdge extends $ObjectTypeDefinition {
     strictProps: SupplyChainEdge.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupplyChainEdge';
-    description: 'A directed edge connecting two resource flow nodes, representing material transfer or dependency.';
+    description: 'A directed edge connecting two ResourceFlowNodes, representing material or information flow between stages.';
     displayName: 'Supply Chain Edge';
     icon: {
       type: 'blueprint';
@@ -147,10 +175,10 @@ export interface SupplyChainEdge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourceNode: $ObjectMetadata.Link<ResourceFlowNode, false>;
@@ -160,6 +188,12 @@ export interface SupplyChainEdge extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +221,9 @@ export interface SupplyChainEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlowVelocity'
+       *   display name: 'FlowRateTonsPerDay'
        */
-      flowVelocity: $PropertyDef<'double', 'nullable', 'single'>;
+      flowRateTonsPerDay: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +233,33 @@ export interface SupplyChainEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBottleneck'
+       *   display name: 'LastFlowUpdate'
        */
-      isBottleneck: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastFlowUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaterialType'
+       */
+      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +272,6 @@ export interface SupplyChainEdge extends $ObjectTypeDefinition {
        *   display name: 'TargetNodeId'
        */
       targetNodeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TransferVolumeTons'
-       */
-      transferVolumeTons: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

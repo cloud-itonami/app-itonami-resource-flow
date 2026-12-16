@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-resource-flow
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.resourceflowsupplychain.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-resource-flow")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 10483)
+    (:md/sha256 "cf33a6118131dca58e21df9c08d05f2aff19b4f4b7bf259f74ff756a69a73ba9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2118)
+    (:md/sha256 "052f3b19546bc85256342f031bf4bda5210016c0bc33e303ff17ae67e7586e50"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/260327-resource-flow-ts-native-migration-plan.md")
+    (:md/role :doc)
+    (:md/bytes 941)
+    (:md/sha256 "b1be2ef7182324f68ca9754183cc4249edb09177b5a818967b87e91d82b24641"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/260413-rare-earth-supply-chain-graph.md")
+    (:md/role :doc)
+    (:md/bytes 2311)
+    (:md/sha256 "adc29e52796be1db32d0706b48c09a616cf33bcc53c1aac7ee387aae6fed9876"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/oracle-cljs-release-20261117.md")
+    (:md/role :doc)
+    (:md/bytes 1534)
+    (:md/sha256 "7d68c4b9862eecb5a034b89f96b2faf05c8fa77458f78de4132be14e019274c1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/resource-flow-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 3976)
+    (:md/sha256 "bd2db2d74292a4fd018b9dba069e3610b2c09e9e2819cb26e9cbfa10d5bb5b40"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "tauri/README.md")
+    (:md/role :readme)
+    (:md/bytes 1311)
+    (:md/sha256 "4daa4f79f24f161c4212a5dda00c1529ea4d264a6449de7ac43985593dd26811"))
+
+)

@@ -17,24 +17,39 @@ import type {
 
 export namespace GraphSnapshot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capturedAt'
     | 'createdAt'
     | 'edgeCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'graphFormat'
+    | 'isPublished'
     | 'nodeCount'
-    | 'snapshotTimestamp'
-    | 'storageUri'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'snapshotDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly snapshotNodes: ResourceFlowNode.ObjectSet;
+    readonly includedNodes: ResourceFlowNode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedAt'
+     */
+    readonly capturedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +89,9 @@ export namespace GraphSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'GraphFormat'
+     *   display name: 'IsPublished'
      */
-    readonly graphFormat: $PropType['string'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace GraphSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StorageUri'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly storageUri: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotDigest'
+     */
+    readonly snapshotDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface GraphSnapshot extends $ObjectTypeDefinition {
     strictProps: GraphSnapshot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GraphSnapshot';
-    description: 'A point-in-time capture of the entire resource flow graph for analysis and replay.';
+    description: 'An immutable point-in-time capture of the entire resource flow graph for provenance and replay.';
     displayName: 'Graph Snapshot';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface GraphSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      snapshotNodes: $ObjectMetadata.Link<ResourceFlowNode, true>;
+      includedNodes: $ObjectMetadata.Link<ResourceFlowNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedAt'
+       */
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,9 @@ export interface GraphSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GraphFormat'
+       *   display name: 'IsPublished'
        */
-      graphFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface GraphSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorageUri'
+       *   display name: 'RepositoryAnchorId'
        */
-      storageUri: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotDigest'
+       */
+      snapshotDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

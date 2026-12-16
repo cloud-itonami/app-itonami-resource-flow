@@ -17,24 +17,39 @@ import type {
 
 export namespace JournalEntry {
   export type PropertyKeys =
+    | 'appendedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'entryTimestamp'
-    | 'eventType'
+    | 'entryType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isImmutable'
-    | 'payloadHash'
-    | 'provenanceUri'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'relatedEntityId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly journalEntries: ResourceFlowNode.ObjectSet;
+    readonly referencedNode: ResourceFlowNode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AppendedAt'
+     */
+    readonly appendedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +71,9 @@ export namespace JournalEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryTimestamp'
+     *   display name: 'EntryType'
      */
-    readonly entryTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventType'
-     */
-    readonly eventType: $PropType['string'] | undefined;
+    readonly entryType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace JournalEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsImmutable'
+     *   display name: 'IsVerified'
      */
-    readonly isImmutable: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceUri'
+     *   display name: 'PayloadDigest'
      */
-    readonly provenanceUri: $PropType['string'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelatedEntityId'
+     */
+    readonly relatedEntityId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface JournalEntry extends $ObjectTypeDefinition {
     strictProps: JournalEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JournalEntry';
-    description: 'An immutable append-only record in the resource flow journal, capturing state transitions and audit trails.';
+    description: 'An immutable append-only journal record capturing state transitions and audit events in the resource flow system.';
     displayName: 'Journal Entry';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface JournalEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      journalEntries: $ObjectMetadata.Link<ResourceFlowNode, true>;
+      referencedNode: $ObjectMetadata.Link<ResourceFlowNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AppendedAt'
+       */
+      appendedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +212,9 @@ export interface JournalEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryTimestamp'
+       *   display name: 'EntryType'
        */
-      entryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventType'
-       */
-      eventType: $PropertyDef<'string', 'nullable', 'single'>;
+      entryType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface JournalEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsImmutable'
+       *   display name: 'IsVerified'
        */
-      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceUri'
+       *   display name: 'PayloadDigest'
        */
-      provenanceUri: $PropertyDef<'string', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelatedEntityId'
+       */
+      relatedEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

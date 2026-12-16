@@ -2,7 +2,7 @@
   "actionTypes": {
     "append-journal-entry": {
       "apiName": "append-journal-entry",
-      "description": "Append a new immutable entry to the resource flow journal with provenance tracking.",
+      "description": "Appends a new immutable entry to the resource flow journal, recording a state transition or audit event.",
       "displayName": "Append Journal Entry",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "appendedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AppendedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -38,21 +56,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entryTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EntryTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventType": {
+        "entryType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EventType",
+          "displayName": "EntryType",
           "required": true,
           "typeClasses": []
         },
@@ -118,30 +127,48 @@
             }
           }
         },
-        "isImmutable": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsImmutable",
+          "displayName": "IsVerified",
           "required": false,
           "typeClasses": []
         },
-        "payloadHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PayloadHash",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayloadDigest",
           "required": true,
           "typeClasses": []
         },
-        "provenanceUri": {
+        "relatedEntityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceUri",
+          "displayName": "RelatedEntityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "capture-graph-snapshot": {
       "apiName": "capture-graph-snapshot",
-      "description": "Create a point-in-time snapshot of the current resource flow graph state.",
+      "description": "Captures an immutable point-in-time snapshot of the entire resource flow graph for provenance.",
       "displayName": "Capture Graph Snapshot",
       "operations": [
         {
@@ -178,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,12 +321,12 @@
             }
           }
         },
-        "graphFormat": {
+        "isPublished": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "GraphFormat",
+          "displayName": "IsPublished",
           "required": false,
           "typeClasses": []
         },
@@ -294,21 +339,30 @@
           "required": true,
           "typeClasses": []
         },
-        "snapshotTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SnapshotTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "storageUri": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StorageUri",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "snapshotDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SnapshotDigest",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "flag-anomaly": {
       "apiName": "flag-anomaly",
-      "description": "Create a new anomaly event record when a flow deviation is detected by the monitoring system.",
+      "description": "Creates a new anomaly event record when a deviation is detected in the resource flow graph.",
       "displayName": "Flag Anomaly",
       "operations": [
         {
@@ -352,6 +406,24 @@
           "description": "",
           "displayName": "AffectedNodeId",
           "required": true,
+          "typeClasses": []
+        },
+        "anomalyType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnomalyType",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -370,15 +442,6 @@
           "description": "",
           "displayName": "DetectedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "deviationPercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DeviationPercent",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -470,12 +533,39 @@
           "required": false,
           "typeClasses": []
         },
-        "severityLevel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeverityLevel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "severity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Severity",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +593,7 @@
     },
     "register-kotoba-schema": {
       "apiName": "register-kotoba-schema",
-      "description": "Register or update a Kotoba S-form schema definition in the type registry.",
+      "description": "Registers a Kotoba S-form schema specification and binds it to an ontology object type.",
       "displayName": "Register Kotoba Schema",
       "operations": [
         {
@@ -512,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,13 +700,22 @@
             }
           }
         },
-        "isPublished": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
-          "required": true,
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "registeredAt": {
@@ -616,6 +724,15 @@
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -626,6 +743,24 @@
           "description": "",
           "displayName": "SchemaName",
           "required": true,
+          "typeClasses": []
+        },
+        "schemaVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemaVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetObjectApiName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetObjectApiName",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -645,24 +780,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "validationScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ValidationScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "versionTag": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VersionTag",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-kotoba-schema",
@@ -670,7 +787,7 @@
     },
     "resolve-anomaly": {
       "apiName": "resolve-anomaly",
-      "description": "Mark an existing anomaly event as resolved after investigation and remediation.",
+      "description": "Marks an existing anomaly event as resolved and records resolution notes.",
       "displayName": "Resolve Anomaly",
       "operations": [
         {
@@ -686,6 +803,24 @@
           "description": "",
           "displayName": "AffectedNodeId",
           "required": true,
+          "typeClasses": []
+        },
+        "anomalyType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnomalyType",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -704,15 +839,6 @@
           "description": "",
           "displayName": "DetectedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "deviationPercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DeviationPercent",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -804,12 +930,39 @@
           "required": false,
           "typeClasses": []
         },
-        "severityLevel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeverityLevel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "severity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Severity",
           "required": true,
           "typeClasses": []
         },
@@ -837,7 +990,7 @@
     },
     "update-node-status": {
       "apiName": "update-node-status",
-      "description": "Change the operational status of a resource flow node and trigger a journal entry.",
+      "description": "Updates the operational status of a resource flow node (active, degraded, offline, decommissioned).",
       "displayName": "Update Node Status",
       "operations": [
         {
@@ -846,12 +999,21 @@
         }
       ],
       "parameters": {
-        "capacityTonsPerYear": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacityTons": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CapacityTonsPerYear",
+          "displayName": "CapacityTons",
           "required": true,
           "typeClasses": []
         },
@@ -862,6 +1024,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "currentLoadTons": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CurrentLoadTons",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -944,22 +1115,13 @@
             }
           }
         },
-        "lastAuditTimestamp": {
+        "lastUpdated": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAuditTimestamp",
+          "displayName": "LastUpdated",
           "required": false,
-          "typeClasses": []
-        },
-        "materialCategory": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MaterialCategory",
-          "required": true,
           "typeClasses": []
         },
         "nodeName": {
@@ -971,12 +1133,39 @@
           "required": true,
           "typeClasses": []
         },
-        "operationalStatus": {
+        "nodeType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperationalStatus",
+          "displayName": "NodeType",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": false,
           "typeClasses": []
         },
@@ -1005,117 +1194,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-resource-flow under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AnomalyEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1137,7 +1318,7 @@
         "aliases": [],
         "apiName": "AnomalyEvent",
         "datasources": [],
-        "description": "A detected deviation from expected resource flow patterns, requiring investigation.",
+        "description": "A detected anomaly in the resource flow graph requiring investigation and resolution.",
         "displayName": "Anomaly Event",
         "icon": {
           "color": "#2D72D2",
@@ -1153,6 +1334,30 @@
             },
             "displayName": "AffectedNodeId",
             "rid": "ri.AnomalyEvent.affectedNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "anomalyType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnomalyType",
+            "rid": "ri.AnomalyEvent.anomalyType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AnomalyEvent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1177,18 +1382,6 @@
             },
             "displayName": "DetectedAt",
             "rid": "ri.AnomalyEvent.detectedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deviationPercent": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DeviationPercent",
-            "rid": "ri.AnomalyEvent.deviationPercent",
             "status": {
               "type": "active"
             },
@@ -1255,12 +1448,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityLevel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeverityLevel",
-            "rid": "ri.AnomalyEvent.severityLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AnomalyEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AnomalyEvent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedAt",
+            "rid": "ri.AnomalyEvent.resolvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Severity",
+            "rid": "ri.AnomalyEvent.severity",
             "status": {
               "type": "active"
             },
@@ -1301,7 +1530,7 @@
     "GraphSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,9 +1539,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "snapshotNodes",
+          "apiName": "includedNodes",
           "cardinality": "MANY",
-          "displayName": "snapshotNodes",
+          "displayName": "includedNodes",
           "linkTypeRid": "ri.GraphSnapshot.snapshot-contains-node.ResourceFlowNode",
           "objectTypeApiName": "ResourceFlowNode",
           "status": "ACTIVE"
@@ -1322,7 +1551,7 @@
         "aliases": [],
         "apiName": "GraphSnapshot",
         "datasources": [],
-        "description": "A point-in-time capture of the entire resource flow graph for analysis and replay.",
+        "description": "An immutable point-in-time capture of the entire resource flow graph for provenance and replay.",
         "displayName": "Graph Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1332,6 +1561,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GraphSnapshot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.GraphSnapshot.capturedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1404,12 +1657,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphFormat": {
+          "isPublished": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "GraphFormat",
-            "rid": "ri.GraphSnapshot.graphFormat",
+            "displayName": "IsPublished",
+            "rid": "ri.GraphSnapshot.isPublished",
             "status": {
               "type": "active"
             },
@@ -1428,24 +1681,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SnapshotTimestamp",
-            "rid": "ri.GraphSnapshot.snapshotTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GraphSnapshot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storageUri": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StorageUri",
-            "rid": "ri.GraphSnapshot.storageUri",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GraphSnapshot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SnapshotDigest",
+            "rid": "ri.GraphSnapshot.snapshotDigest",
             "status": {
               "type": "active"
             },
@@ -1486,7 +1751,7 @@
     "JournalEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1495,10 +1760,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "journalEntries",
+          "apiName": "referencedNode",
           "cardinality": "MANY",
-          "displayName": "journalEntries",
-          "linkTypeRid": "ri.JournalEntry.journal-records-node.ResourceFlowNode",
+          "displayName": "referencedNode",
+          "linkTypeRid": "ri.JournalEntry.journal-entry-references-entity.ResourceFlowNode",
           "objectTypeApiName": "ResourceFlowNode",
           "status": "ACTIVE"
         }
@@ -1507,7 +1772,7 @@
         "aliases": [],
         "apiName": "JournalEntry",
         "datasources": [],
-        "description": "An immutable append-only record in the resource flow journal, capturing state transitions and audit trails.",
+        "description": "An immutable append-only journal record capturing state transitions and audit events in the resource flow system.",
         "displayName": "Journal Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1517,6 +1782,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "appendedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AppendedAt",
+            "rid": "ri.JournalEntry.appendedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JournalEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1553,24 +1842,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EntryTimestamp",
-            "rid": "ri.JournalEntry.entryTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventType": {
+          "entryType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventType",
-            "rid": "ri.JournalEntry.eventType",
+            "displayName": "EntryType",
+            "rid": "ri.JournalEntry.entryType",
             "status": {
               "type": "active"
             },
@@ -1601,36 +1878,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isImmutable": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsImmutable",
-            "rid": "ri.JournalEntry.isImmutable",
+            "displayName": "IsVerified",
+            "rid": "ri.JournalEntry.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.JournalEntry.payloadHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JournalEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceUri": {
+          "payloadDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceUri",
-            "rid": "ri.JournalEntry.provenanceUri",
+            "displayName": "PayloadDigest",
+            "rid": "ri.JournalEntry.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relatedEntityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelatedEntityId",
+            "rid": "ri.JournalEntry.relatedEntityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JournalEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1671,7 +1972,7 @@
     "KotobaRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1683,7 +1984,7 @@
         "aliases": [],
         "apiName": "KotobaRegistryEntry",
         "datasources": [],
-        "description": "A registration record in the Kotoba S-form type registry, mapping ontology types to runtime schemas.",
+        "description": "A schema registration record in the Kotoba type system, binding S-form specifications to ontology object types.",
         "displayName": "Kotoba Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1693,6 +1994,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaRegistryEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1753,12 +2066,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.KotobaRegistryEntry.isPublished",
+            "displayName": "IsActive",
+            "rid": "ri.KotobaRegistryEntry.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaRegistryEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1777,12 +2102,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaRegistryEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "schemaName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SchemaName",
             "rid": "ri.KotobaRegistryEntry.schemaName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemaVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemaVersion",
+            "rid": "ri.KotobaRegistryEntry.schemaVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetObjectApiName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetObjectApiName",
+            "rid": "ri.KotobaRegistryEntry.targetObjectApiName",
             "status": {
               "type": "active"
             },
@@ -1812,30 +2173,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ValidationScore",
-            "rid": "ri.KotobaRegistryEntry.validationScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "versionTag": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VersionTag",
-            "rid": "ri.KotobaRegistryEntry.versionTag",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KotobaRegistryEntry",
@@ -1847,7 +2184,7 @@
     "ResourceFlowNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1881,21 +2218,39 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "recordedNode",
+          "apiName": "journalEntries",
           "cardinality": "ONE",
-          "displayName": "recordedNode",
+          "displayName": "journalEntries",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JournalEntry.journal-records-node.ResourceFlowNode",
+          "linkTypeRid": "ri.JournalEntry.journal-entry-references-entity.ResourceFlowNode",
           "objectTypeApiName": "JournalEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "capturedBySnapshot",
+          "apiName": "containingSnapshot",
           "cardinality": "ONE",
-          "displayName": "capturedBySnapshot",
+          "displayName": "containingSnapshot",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.GraphSnapshot.snapshot-contains-node.ResourceFlowNode",
           "objectTypeApiName": "GraphSnapshot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.resource-flow-supply-chain-to-repository-anchor.ResourceFlowNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.resource-flow-supply-chain-to-canonical-parent.ResourceFlowNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1903,7 +2258,7 @@
         "aliases": [],
         "apiName": "ResourceFlowNode",
         "datasources": [],
-        "description": "A node in the resource supply-chain graph representing a material, facility, or processing stage.",
+        "description": "A node in the supply-chain resource flow graph representing a material, facility, or processing stage.",
         "displayName": "Resource Flow Node",
         "icon": {
           "color": "#2D72D2",
@@ -1913,12 +2268,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacityTonsPerYear": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResourceFlowNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityTons": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CapacityTonsPerYear",
-            "rid": "ri.ResourceFlowNode.capacityTonsPerYear",
+            "displayName": "CapacityTons",
+            "rid": "ri.ResourceFlowNode.capacityTons",
             "status": {
               "type": "active"
             },
@@ -1931,6 +2298,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ResourceFlowNode.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentLoadTons": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CurrentLoadTons",
+            "rid": "ri.ResourceFlowNode.currentLoadTons",
             "status": {
               "type": "active"
             },
@@ -1985,24 +2364,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAuditTimestamp": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAuditTimestamp",
-            "rid": "ri.ResourceFlowNode.lastAuditTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "materialCategory": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MaterialCategory",
-            "rid": "ri.ResourceFlowNode.materialCategory",
+            "displayName": "LastUpdated",
+            "rid": "ri.ResourceFlowNode.lastUpdated",
             "status": {
               "type": "active"
             },
@@ -2021,12 +2388,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationalStatus": {
+          "nodeType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationalStatus",
-            "rid": "ri.ResourceFlowNode.operationalStatus",
+            "displayName": "NodeType",
+            "rid": "ri.ResourceFlowNode.nodeType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResourceFlowNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResourceFlowNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.ResourceFlowNode.status",
             "status": {
               "type": "active"
             },
@@ -2067,7 +2470,7 @@
     "SupplyChainEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2097,7 +2500,7 @@
         "aliases": [],
         "apiName": "SupplyChainEdge",
         "datasources": [],
-        "description": "A directed edge connecting two resource flow nodes, representing material transfer or dependency.",
+        "description": "A directed edge connecting two ResourceFlowNodes, representing material or information flow between stages.",
         "displayName": "Supply Chain Edge",
         "icon": {
           "color": "#2D72D2",
@@ -2107,6 +2510,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplyChainEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2155,12 +2570,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "flowVelocity": {
+          "flowRateTonsPerDay": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "FlowVelocity",
-            "rid": "ri.SupplyChainEdge.flowVelocity",
+            "displayName": "FlowRateTonsPerDay",
+            "rid": "ri.SupplyChainEdge.flowRateTonsPerDay",
             "status": {
               "type": "active"
             },
@@ -2179,12 +2594,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBottleneck": {
+          "lastFlowUpdate": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsBottleneck",
-            "rid": "ri.SupplyChainEdge.isBottleneck",
+            "displayName": "LastFlowUpdate",
+            "rid": "ri.SupplyChainEdge.lastFlowUpdate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "materialType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaterialType",
+            "rid": "ri.SupplyChainEdge.materialType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplyChainEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplyChainEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskScore",
+            "rid": "ri.SupplyChainEdge.riskScore",
             "status": {
               "type": "active"
             },
@@ -2209,18 +2672,6 @@
             },
             "displayName": "TargetNodeId",
             "rid": "ri.SupplyChainEdge.targetNodeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transferVolumeTons": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TransferVolumeTons",
-            "rid": "ri.SupplyChainEdge.transferVolumeTons",
             "status": {
               "type": "active"
             },
@@ -2257,54 +2708,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "resourceFlowSupplyChainGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "resourceFlowSupplyChainGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.resource-flow-supply-chain-to-repository-anchor.ResourceFlowNode",
+          "objectTypeApiName": "ResourceFlowNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "resourceFlowSupplyChainDomainItems",
+          "cardinality": "MANY",
+          "displayName": "resourceFlowSupplyChainDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.resource-flow-supply-chain-to-canonical-parent.ResourceFlowNode",
+          "objectTypeApiName": "ResourceFlowNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiResourceFlow",
-    "description": "Ontology for tracking rare-earth and industrial resource supply-chain flows, anomalies, and journal events across the Itonami platform.",
-    "displayName": "Resource Flow Ontology",
+    "description": "Governed ontology for rare-earth supply-chain resource flow tracking, anomaly detection, and Kotoba schema registry management across the cloud-itonami platform.",
+    "displayName": "Resource Flow Supply Chain Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-resource-flow-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

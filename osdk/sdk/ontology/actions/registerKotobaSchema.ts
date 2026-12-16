@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerKotobaSchema {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,22 +47,46 @@ export namespace registerKotobaSchema {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     registeredAt: {
       displayName: 'RegisteredAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     schemaName: {
       displayName: 'SchemaName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    schemaVersion: {
+      displayName: 'SchemaVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetObjectApiName: {
+      displayName: 'TargetObjectApiName';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -71,24 +101,14 @@ export namespace registerKotobaSchema {
       nullable: false;
       type: 'string';
     };
-    validationScore: {
-      displayName: 'ValidationScore';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    versionTag: {
-      displayName: 'VersionTag';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Register or update a Kotoba S-form schema definition in the type registry.
+   * Registers a Kotoba S-form schema specification and binds it to an ontology object type.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,25 +119,29 @@ export namespace registerKotobaSchema {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly schemaName: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemaVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetObjectApiName?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validationScore?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly versionTag: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register or update a Kotoba S-form schema definition in the type registry.
+     * Registers a Kotoba S-form schema specification and binds it to an ontology object type.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerKotobaSchema.Params,
@@ -132,29 +156,32 @@ export namespace registerKotobaSchema {
 }
 
 /**
- * Register or update a Kotoba S-form schema definition in the type registry.
+ * Registers a Kotoba S-form schema specification and binds it to an ontology object type.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} schemaName
+ * @param {ActionParam.PrimitiveType<"string">} schemaVersion
+ * @param {ActionParam.PrimitiveType<"string">} [targetObjectApiName]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [validationScore]
- * @param {ActionParam.PrimitiveType<"string">} versionTag
  */
 export interface registerKotobaSchema extends ActionDefinition<registerKotobaSchema.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerKotobaSchema';
-    description: 'Register or update a Kotoba S-form schema definition in the type registry.';
+    description: 'Registers a Kotoba S-form schema specification and binds it to an ontology object type.';
     displayName: 'Register Kotoba Schema';
     modifiedEntities: {
       KotobaRegistryEntry: {
