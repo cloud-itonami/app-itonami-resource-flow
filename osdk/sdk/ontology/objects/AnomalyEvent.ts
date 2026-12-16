@@ -18,15 +18,19 @@ import type {
 export namespace AnomalyEvent {
   export type PropertyKeys =
     | 'affectedNodeId'
+    | 'anomalyType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'detectedAt'
-    | 'deviationPercent'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
-    | 'severityLevel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolvedAt'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -44,6 +48,18 @@ export namespace AnomalyEvent {
     /**
      *   property status: active
      *
+     *   display name: 'AnomalyType'
+     */
+    readonly anomalyType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
@@ -53,12 +69,6 @@ export namespace AnomalyEvent {
      *   display name: 'DetectedAt'
      */
     readonly detectedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeviationPercent'
-     */
-    readonly deviationPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +102,27 @@ export namespace AnomalyEvent {
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedAt'
+     */
+    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface AnomalyEvent extends $ObjectTypeDefinition {
     strictProps: AnomalyEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AnomalyEvent';
-    description: 'A detected deviation from expected resource flow patterns, requiring investigation.';
+    description: 'A detected anomaly in the resource flow graph requiring investigation and resolution.';
     displayName: 'Anomaly Event';
     icon: {
       type: 'blueprint';
@@ -146,10 +174,10 @@ export interface AnomalyEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       affectedNode: $ObjectMetadata.Link<ResourceFlowNode, false>;
@@ -167,6 +195,18 @@ export interface AnomalyEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AnomalyType'
+       */
+      anomalyType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -176,12 +216,6 @@ export interface AnomalyEvent extends $ObjectTypeDefinition {
        *   display name: 'DetectedAt'
        */
       detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeviationPercent'
-       */
-      deviationPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +249,27 @@ export interface AnomalyEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedAt'
+       */
+      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -16,22 +16,31 @@ import type {
 
 export namespace KotobaRegistryEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'schemaName'
+    | 'schemaVersion'
+    | 'targetObjectApiName'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validationScore'
-    | 'versionTag';
+    | 'validationDigest';
 
   export type Links = {};
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,9 +74,15 @@ export namespace KotobaRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsActive'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +92,27 @@ export namespace KotobaRegistryEntry {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SchemaName'
      */
     readonly schemaName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemaVersion'
+     */
+    readonly schemaVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetObjectApiName'
+     */
+    readonly targetObjectApiName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,18 +125,6 @@ export namespace KotobaRegistryEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationScore'
-     */
-    readonly validationScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VersionTag'
-     */
-    readonly versionTag: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -134,7 +155,7 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
     strictProps: KotobaRegistryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaRegistryEntry';
-    description: 'A registration record in the Kotoba S-form type registry, mapping ontology types to runtime schemas.';
+    description: 'A schema registration record in the Kotoba type system, binding S-form specifications to ontology object types.';
     displayName: 'Kotoba Registry Entry';
     icon: {
       type: 'blueprint';
@@ -143,16 +164,22 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +213,15 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsActive'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,9 +231,27 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SchemaName'
        */
       schemaName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemaVersion'
+       */
+      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetObjectApiName'
+       */
+      targetObjectApiName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,18 +264,6 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationScore'
-       */
-      validationScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VersionTag'
-       */
-      versionTag: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaRegistryEntry';
     status: 'ACTIVE';

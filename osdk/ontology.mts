@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-resource-flow under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objResourceFlowNode = defineObject({
   apiName: "ResourceFlowNode",
   displayName: "Resource Flow Node",
   pluralDisplayName: "Resource Flow Nodes",
-  description: "A node in the resource supply-chain graph representing a material, facility, or processing stage.",
+  description: "A node in the supply-chain resource flow graph representing a material, facility, or processing stage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     nodeName: str(),
-    materialCategory: str(),
-    capacityTonsPerYear: dbl(),
-    operationalStatus: str(),
-    lastAuditTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    nodeType: str(),
+    capacityTons: dbl(),
+    currentLoadTons: dbl(),
+    status: str(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +156,7 @@ export const objSupplyChainEdge = defineObject({
   apiName: "SupplyChainEdge",
   displayName: "Supply Chain Edge",
   pluralDisplayName: "Supply Chain Edges",
-  description: "A directed edge connecting two resource flow nodes, representing material transfer or dependency.",
+  description: "A directed edge connecting two ResourceFlowNodes, representing material or information flow between stages.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -116,13 +164,17 @@ export const objSupplyChainEdge = defineObject({
     entityId: str(),
     sourceNodeId: str(),
     targetNodeId: str(),
-    transferVolumeTons: dbl(),
-    flowVelocity: dbl(),
-    isBottleneck: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    flowRateTonsPerDay: dbl(),
+    materialType: str(),
+    riskScore: dbl(),
+    lastFlowUpdate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +184,25 @@ export const objAnomalyEvent = defineObject({
   apiName: "AnomalyEvent",
   displayName: "Anomaly Event",
   pluralDisplayName: "Anomaly Events",
-  description: "A detected deviation from expected resource flow patterns, requiring investigation.",
+  description: "A detected anomaly in the resource flow graph requiring investigation and resolution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    severityLevel: str(),
     detectedAt: ts(),
+    severity: str(),
     affectedNodeId: str(),
-    deviationPercent: dbl(),
+    anomalyType: str(),
     isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    resolvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,45 +212,24 @@ export const objJournalEntry = defineObject({
   apiName: "JournalEntry",
   displayName: "Journal Entry",
   pluralDisplayName: "Journal Entrys",
-  description: "An immutable append-only record in the resource flow journal, capturing state transitions and audit trails.",
+  description: "An immutable append-only journal record capturing state transitions and audit events in the resource flow system.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    entryTimestamp: ts(),
-    eventType: str(),
-    payloadHash: str(),
-    provenanceUri: str(),
-    isImmutable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGraphSnapshot = defineObject({
-  apiName: "GraphSnapshot",
-  displayName: "Graph Snapshot",
-  pluralDisplayName: "Graph Snapshots",
-  description: "A point-in-time capture of the entire resource flow graph for analysis and replay.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    snapshotTimestamp: ts(),
-    nodeCount: int(),
-    edgeCount: int(),
-    graphFormat: str(),
-    storageUri: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    appendedAt: ts(),
+    entryType: str(),
+    payloadDigest: str(),
+    relatedEntityId: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,21 +239,51 @@ export const objKotobaRegistryEntry = defineObject({
   apiName: "KotobaRegistryEntry",
   displayName: "Kotoba Registry Entry",
   pluralDisplayName: "Kotoba Registry Entrys",
-  description: "A registration record in the Kotoba S-form type registry, mapping ontology types to runtime schemas.",
+  description: "A schema registration record in the Kotoba type system, binding S-form specifications to ontology object types.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     schemaName: str(),
-    versionTag: str(),
-    isPublished: bool(),
+    schemaVersion: str(),
     registeredAt: ts(),
-    validationScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetObjectApiName: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGraphSnapshot = defineObject({
+  apiName: "GraphSnapshot",
+  displayName: "Graph Snapshot",
+  pluralDisplayName: "Graph Snapshots",
+  description: "An immutable point-in-time capture of the entire resource flow graph for provenance and replay.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    capturedAt: ts(),
+    nodeCount: int(),
+    edgeCount: int(),
+    snapshotDigest: str(),
+    isPublished: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -293,23 +358,23 @@ export const linkNodeHasAnomaly = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkJournalRecordsNode = defineLink({
-  apiName: "journalRecordsNode",
+export const linkJournalEntryReferencesEntity = defineLink({
+  apiName: "journalEntryReferencesEntity",
   one: {
     object: objJournalEntry,
     metadata: {
-      apiName: "journalEntries",
-      displayName: "journalEntries",
-      pluralDisplayName: "journalEntries",
+      apiName: "referencedNode",
+      displayName: "referencedNode",
+      pluralDisplayName: "referencedNode",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objResourceFlowNode,
     metadata: {
-      apiName: "recordedNode",
-      displayName: "recordedNode",
-      pluralDisplayName: "recordedNode",
+      apiName: "journalEntries",
+      displayName: "journalEntries",
+      pluralDisplayName: "journalEntries",
       visibility: "NORMAL",
     },
   },
@@ -321,34 +386,99 @@ export const linkSnapshotContainsNode = defineLink({
   one: {
     object: objGraphSnapshot,
     metadata: {
-      apiName: "snapshotNodes",
-      displayName: "snapshotNodes",
-      pluralDisplayName: "snapshotNodes",
+      apiName: "includedNodes",
+      displayName: "includedNodes",
+      pluralDisplayName: "includedNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objResourceFlowNode,
     metadata: {
-      apiName: "capturedBySnapshot",
-      displayName: "capturedBySnapshot",
-      pluralDisplayName: "capturedBySnapshot",
+      apiName: "containingSnapshot",
+      displayName: "containingSnapshot",
+      pluralDisplayName: "containingSnapshot",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "resourceFlowSupplyChainToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "resourceFlowSupplyChainGovernedRecords",
+      displayName: "resourceFlowSupplyChainGovernedRecords",
+      pluralDisplayName: "resourceFlowSupplyChainGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objResourceFlowNode,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "resourceFlowSupplyChainToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "resourceFlowSupplyChainDomainItems",
+      displayName: "resourceFlowSupplyChainDomainItems",
+      pluralDisplayName: "resourceFlowSupplyChainDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objResourceFlowNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionAppendJournalEntry = defineCreateObjectAction({
+  objectType: objJournalEntry,
+  apiName: "append-journal-entry",
+  displayName: "Append Journal Entry",
+  description: "Appends a new immutable entry to the resource flow journal, recording a state transition or audit event.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    appendedAt: reqTs(),
+    entryType: reqStr(),
+    payloadDigest: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionFlagAnomaly = defineCreateObjectAction({
   objectType: objAnomalyEvent,
   apiName: "flag-anomaly",
   displayName: "Flag Anomaly",
-  description: "Create a new anomaly event record when a flow deviation is detected by the monitoring system.",
+  description: "Creates a new anomaly event record when a deviation is detected in the resource flow graph.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    severityLevel: reqStr(),
     detectedAt: reqTs(),
+    severity: reqStr(),
     affectedNodeId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -362,70 +492,13 @@ export const actionResolveAnomaly = defineCreateObjectAction({
   objectType: objAnomalyEvent,
   apiName: "resolve-anomaly",
   displayName: "Resolve Anomaly",
-  description: "Mark an existing anomaly event as resolved after investigation and remediation.",
+  description: "Marks an existing anomaly event as resolved and records resolution notes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    severityLevel: reqStr(),
     detectedAt: reqTs(),
+    severity: reqStr(),
     affectedNodeId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAppendJournalEntry = defineCreateObjectAction({
-  objectType: objJournalEntry,
-  apiName: "append-journal-entry",
-  displayName: "Append Journal Entry",
-  description: "Append a new immutable entry to the resource flow journal with provenance tracking.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    entryTimestamp: reqTs(),
-    eventType: reqStr(),
-    payloadHash: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCaptureGraphSnapshot = defineCreateObjectAction({
-  objectType: objGraphSnapshot,
-  apiName: "capture-graph-snapshot",
-  displayName: "Capture Graph Snapshot",
-  description: "Create a point-in-time snapshot of the current resource flow graph state.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    snapshotTimestamp: reqTs(),
-    nodeCount: reqInt(),
-    edgeCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterKotobaSchema = defineCreateObjectAction({
-  objectType: objKotobaRegistryEntry,
-  apiName: "register-kotoba-schema",
-  displayName: "Register Kotoba Schema",
-  description: "Register or update a Kotoba S-form schema definition in the type registry.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    schemaName: reqStr(),
-    versionTag: reqStr(),
-    isPublished: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -438,13 +511,51 @@ export const actionUpdateNodeStatus = defineCreateObjectAction({
   objectType: objResourceFlowNode,
   apiName: "update-node-status",
   displayName: "Update Node Status",
-  description: "Change the operational status of a resource flow node and trigger a journal entry.",
+  description: "Updates the operational status of a resource flow node (active, degraded, offline, decommissioned).",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     nodeName: reqStr(),
-    materialCategory: reqStr(),
-    capacityTonsPerYear: reqDbl(),
+    nodeType: reqStr(),
+    capacityTons: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterKotobaSchema = defineCreateObjectAction({
+  objectType: objKotobaRegistryEntry,
+  apiName: "register-kotoba-schema",
+  displayName: "Register Kotoba Schema",
+  description: "Registers a Kotoba S-form schema specification and binds it to an ontology object type.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    schemaName: reqStr(),
+    schemaVersion: reqStr(),
+    registeredAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCaptureGraphSnapshot = defineCreateObjectAction({
+  objectType: objGraphSnapshot,
+  apiName: "capture-graph-snapshot",
+  displayName: "Capture Graph Snapshot",
+  description: "Captures an immutable point-in-time snapshot of the entire resource flow graph for provenance.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    capturedAt: reqTs(),
+    nodeCount: reqInt(),
+    edgeCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

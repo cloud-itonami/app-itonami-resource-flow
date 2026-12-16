@@ -5,6 +5,8 @@ import type { SupplyChainEdge } from './SupplyChainEdge.js';
 import type { AnomalyEvent } from './AnomalyEvent.js';
 import type { JournalEntry } from './JournalEntry.js';
 import type { GraphSnapshot } from './GraphSnapshot.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,40 +22,58 @@ import type {
 
 export namespace ResourceFlowNode {
   export type PropertyKeys =
-    | 'capacityTonsPerYear'
+    | 'canonicalTargetId'
+    | 'capacityTons'
     | 'createdAt'
+    | 'currentLoadTons'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastAuditTimestamp'
-    | 'materialCategory'
+    | 'lastUpdated'
     | 'nodeName'
-    | 'operationalStatus'
+    | 'nodeType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly anomalyEvents: AnomalyEvent.ObjectSet;
-    readonly capturedBySnapshot: $SingleLinkAccessor<GraphSnapshot>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly containingSnapshot: $SingleLinkAccessor<GraphSnapshot>;
     readonly incomingEdges: $SingleLinkAccessor<SupplyChainEdge>;
+    readonly journalEntries: $SingleLinkAccessor<JournalEntry>;
     readonly outgoingEdges: SupplyChainEdge.ObjectSet;
-    readonly recordedNode: $SingleLinkAccessor<JournalEntry>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityTonsPerYear'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityTonsPerYear: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityTons'
+     */
+    readonly capacityTons: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentLoadTons'
+     */
+    readonly currentLoadTons: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +101,9 @@ export namespace ResourceFlowNode {
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditTimestamp'
+     *   display name: 'LastUpdated'
      */
-    readonly lastAuditTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MaterialCategory'
-     */
-    readonly materialCategory: $PropType['string'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +113,27 @@ export namespace ResourceFlowNode {
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'NodeType'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly nodeType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +176,7 @@ export interface ResourceFlowNode extends $ObjectTypeDefinition {
     strictProps: ResourceFlowNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResourceFlowNode';
-    description: 'A node in the resource supply-chain graph representing a material, facility, or processing stage.';
+    description: 'A node in the supply-chain resource flow graph representing a material, facility, or processing stage.';
     displayName: 'Resource Flow Node';
     icon: {
       type: 'blueprint';
@@ -153,17 +185,19 @@ export interface ResourceFlowNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       anomalyEvents: $ObjectMetadata.Link<AnomalyEvent, true>;
-      capturedBySnapshot: $ObjectMetadata.Link<GraphSnapshot, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      containingSnapshot: $ObjectMetadata.Link<GraphSnapshot, false>;
       incomingEdges: $ObjectMetadata.Link<SupplyChainEdge, false>;
+      journalEntries: $ObjectMetadata.Link<JournalEntry, false>;
       outgoingEdges: $ObjectMetadata.Link<SupplyChainEdge, true>;
-      recordedNode: $ObjectMetadata.Link<JournalEntry, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -172,15 +206,27 @@ export interface ResourceFlowNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityTonsPerYear'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityTonsPerYear: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityTons'
+       */
+      capacityTons: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentLoadTons'
+       */
+      currentLoadTons: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +254,9 @@ export interface ResourceFlowNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditTimestamp'
+       *   display name: 'LastUpdated'
        */
-      lastAuditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MaterialCategory'
-       */
-      materialCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,9 +266,27 @@ export interface ResourceFlowNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'NodeType'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

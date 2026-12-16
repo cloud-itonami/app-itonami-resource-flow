@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.resourceflow.ontology
+(ontology cloud.itonami.resourceflowsupplychain.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-resource-flow")
-  (:iri-base "https://itonami.cloud/ns/resource-flow#")
+  (:iri-base "https://itonami.cloud/ns/resource-flow-supply-chain#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :resource-flow/ResourceFlowNode
+  (class :resource-flow-supply-chain/ResourceFlowNode
     (:extends [:kotoba/Resource])
-    (:implements [:resource-flow/DomainGovernedArtifact])
-    (:primary-key :resource-flow/entityId)
-    (:required [:resource-flow/entityId :resource-flow/nodeName :resource-flow/materialCategory :resource-flow/capacityTonsPerYear :resource-flow/operationalStatus :resource-flow/lastAuditTimestamp])
-    (:invariant "Every ResourceFlowNode must have a unique entityId and a valid materialCategory from the allowed enum.")
-    (:meaning "S-form schema definition for resource flow nodes"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resource-flow-supply-chain/entityId)
+    (:required [:resource-flow-supply-chain/entityId :resource-flow-supply-chain/nodeName :resource-flow-supply-chain/nodeType :resource-flow-supply-chain/capacityTons :resource-flow-supply-chain/currentLoadTons :resource-flow-supply-chain/status :resource-flow-supply-chain/lastUpdated])
+    (:invariant "A node must always have a valid status enum value and its currentLoadTons must never exceed capacityTons.")
+    (:meaning "governs the structural and behavioral constraints of a resource flow node within the supply chain graph"))
 
-  (class :resource-flow/SupplyChainEdge
+  (class :resource-flow-supply-chain/SupplyChainEdge
     (:extends [:kotoba/Resource])
-    (:implements [:resource-flow/DomainGovernedArtifact])
-    (:primary-key :resource-flow/entityId)
-    (:required [:resource-flow/entityId :resource-flow/sourceNodeId :resource-flow/targetNodeId :resource-flow/transferVolumeTons :resource-flow/flowVelocity :resource-flow/isBottleneck])
-    (:invariant "sourceNodeId and targetNodeId must reference existing ResourceFlowNode entities; transferVolumeTons must be non-negative.")
-    (:meaning "S-form schema definition for supply chain edges"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resource-flow-supply-chain/entityId)
+    (:required [:resource-flow-supply-chain/entityId :resource-flow-supply-chain/sourceNodeId :resource-flow-supply-chain/targetNodeId :resource-flow-supply-chain/flowRateTonsPerDay :resource-flow-supply-chain/materialType :resource-flow-supply-chain/riskScore :resource-flow-supply-chain/lastFlowUpdate])
+    (:invariant "An edge must connect exactly two distinct nodes and riskScore must remain within [0.0, 1.0].")
+    (:meaning "governs the directed flow relationship between two resource flow nodes"))
 
-  (class :resource-flow/AnomalyEvent
+  (class :resource-flow-supply-chain/AnomalyEvent
     (:extends [:kotoba/Resource])
-    (:implements [:resource-flow/DomainGovernedArtifact])
-    (:primary-key :resource-flow/entityId)
-    (:required [:resource-flow/entityId :resource-flow/severityLevel :resource-flow/detectedAt :resource-flow/affectedNodeId :resource-flow/deviationPercent :resource-flow/isResolved])
-    (:invariant "severityLevel must be one of [low, medium, high, critical]; deviationPercent must be in range [-100, 1000].")
-    (:meaning "S-form schema definition for anomaly events"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resource-flow-supply-chain/entityId)
+    (:required [:resource-flow-supply-chain/entityId :resource-flow-supply-chain/detectedAt :resource-flow-supply-chain/severity :resource-flow-supply-chain/affectedNodeId :resource-flow-supply-chain/anomalyType :resource-flow-supply-chain/isResolved :resource-flow-supply-chain/resolvedAt])
+    (:invariant "An anomaly cannot be marked resolved unless isResolved is true and resolvedAt is non-null.")
+    (:meaning "governs the lifecycle of anomaly detection and resolution within the flow graph"))
 
-  (class :resource-flow/JournalEntry
+  (class :resource-flow-supply-chain/JournalEntry
     (:extends [:kotoba/Resource])
-    (:implements [:resource-flow/DomainGovernedArtifact])
-    (:primary-key :resource-flow/entityId)
-    (:required [:resource-flow/entityId :resource-flow/entryTimestamp :resource-flow/eventType :resource-flow/payloadHash :resource-flow/provenanceUri :resource-flow/isImmutable])
-    (:invariant "isImmutable entries cannot be modified after creation; payloadHash must match the canonical serialization of the event payload.")
-    (:meaning "S-form schema definition for journal entries"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resource-flow-supply-chain/entityId)
+    (:required [:resource-flow-supply-chain/entityId :resource-flow-supply-chain/appendedAt :resource-flow-supply-chain/entryType :resource-flow-supply-chain/payloadDigest :resource-flow-supply-chain/relatedEntityId :resource-flow-supply-chain/isVerified])
+    (:invariant "Journal entries are append-only; once appendedAt is set, no property may be mutated.")
+    (:meaning "governs the append-only immutability and integrity of the audit journal"))
 
-  (class :resource-flow/GraphSnapshot
+  (class :resource-flow-supply-chain/KotobaRegistryEntry
     (:extends [:kotoba/Resource])
-    (:implements [:resource-flow/DomainGovernedArtifact])
-    (:primary-key :resource-flow/entityId)
-    (:required [:resource-flow/entityId :resource-flow/snapshotTimestamp :resource-flow/nodeCount :resource-flow/edgeCount :resource-flow/graphFormat :resource-flow/storageUri])
-    (:invariant "nodeCount and edgeCount must be non-negative integers; storageUri must be a valid URI.")
-    (:meaning "S-form schema definition for graph snapshots"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resource-flow-supply-chain/entityId)
+    (:required [:resource-flow-supply-chain/entityId :resource-flow-supply-chain/schemaName :resource-flow-supply-chain/schemaVersion :resource-flow-supply-chain/registeredAt :resource-flow-supply-chain/targetObjectApiName :resource-flow-supply-chain/isActive])
+    (:invariant "Only one KotobaRegistryEntry may be active (isActive=true) for a given schemaName at any point in time.")
+    (:meaning "governs the schema registration lifecycle and version binding in the Kotoba type system"))
 
-  (class :resource-flow/KotobaRegistryEntry
+  (class :resource-flow-supply-chain/GraphSnapshot
     (:extends [:kotoba/Resource])
-    (:implements [:resource-flow/DomainGovernedArtifact])
-    (:primary-key :resource-flow/entityId)
-    (:required [:resource-flow/entityId :resource-flow/schemaName :resource-flow/versionTag :resource-flow/isPublished :resource-flow/registeredAt :resource-flow/validationScore])
-    (:invariant "versionTag must conform to semver; validationScore must be in range [0.0, 1.0]; isPublished cannot be toggled after publication.")
-    (:meaning "S-form schema definition for Kotoba registry entries"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resource-flow-supply-chain/entityId)
+    (:required [:resource-flow-supply-chain/entityId :resource-flow-supply-chain/capturedAt :resource-flow-supply-chain/nodeCount :resource-flow-supply-chain/edgeCount :resource-flow-supply-chain/snapshotDigest :resource-flow-supply-chain/isPublished])
+    (:invariant "A snapshot is immutable once capturedAt is set; isPublished may only transition from false to true.")
+    (:meaning "governs the immutability and provenance binding of point-in-time graph captures"))
 
-  (relation :resource-flow/nodeHasEdge
-    (:from :resource-flow/ResourceFlowNode)
-    (:to :resource-flow/SupplyChainEdge)
-    (:foreign-key :resource-flow/entityId))
+  (relation :resource-flow-supply-chain/nodeHasEdge
+    (:from :resource-flow-supply-chain/ResourceFlowNode)
+    (:to :resource-flow-supply-chain/SupplyChainEdge)
+    (:foreign-key :resource-flow-supply-chain/entityId))
 
-  (relation :resource-flow/edgeTargetsNode
-    (:from :resource-flow/SupplyChainEdge)
-    (:to :resource-flow/ResourceFlowNode)
-    (:foreign-key :resource-flow/entityId))
+  (relation :resource-flow-supply-chain/edgeTargetsNode
+    (:from :resource-flow-supply-chain/SupplyChainEdge)
+    (:to :resource-flow-supply-chain/ResourceFlowNode)
+    (:foreign-key :resource-flow-supply-chain/entityId))
 
-  (relation :resource-flow/nodeHasAnomaly
-    (:from :resource-flow/ResourceFlowNode)
-    (:to :resource-flow/AnomalyEvent)
-    (:foreign-key :resource-flow/entityId))
+  (relation :resource-flow-supply-chain/nodeHasAnomaly
+    (:from :resource-flow-supply-chain/ResourceFlowNode)
+    (:to :resource-flow-supply-chain/AnomalyEvent)
+    (:foreign-key :resource-flow-supply-chain/entityId))
 
-  (relation :resource-flow/journalRecordsNode
-    (:from :resource-flow/JournalEntry)
-    (:to :resource-flow/ResourceFlowNode)
-    (:foreign-key :resource-flow/entityId))
+  (relation :resource-flow-supply-chain/journalEntryReferencesEntity
+    (:from :resource-flow-supply-chain/JournalEntry)
+    (:to :resource-flow-supply-chain/ResourceFlowNode)
+    (:foreign-key :resource-flow-supply-chain/entityId))
 
-  (relation :resource-flow/snapshotContainsNode
-    (:from :resource-flow/GraphSnapshot)
-    (:to :resource-flow/ResourceFlowNode)
-    (:foreign-key :resource-flow/entityId))
+  (relation :resource-flow-supply-chain/snapshotContainsNode
+    (:from :resource-flow-supply-chain/GraphSnapshot)
+    (:to :resource-flow-supply-chain/ResourceFlowNode)
+    (:foreign-key :resource-flow-supply-chain/entityId))
 
-  (action :resource-flow/flag-anomaly
-    (:target :resource-flow/AnomalyEvent)
+  (cross-relation :resource-flow-supply-chain/resourceFlowSupplyChainToRepositoryAnchor
+    (:from :resource-flow-supply-chain/ResourceFlowNode)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :resource-flow-supply-chain/repositoryAnchorId))
+
+  (cross-relation :resource-flow-supply-chain/resourceFlowSupplyChainToCanonicalParent
+    (:from :resource-flow-supply-chain/ResourceFlowNode)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :resource-flow-supply-chain/canonicalTargetId))
+
+  (action :resource-flow-supply-chain/append-journal-entry
+    (:target :resource-flow-supply-chain/JournalEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new anomaly event record when a flow deviation is detected by the monitoring system."))
+    (:meaning "Appends a new immutable entry to the resource flow journal, recording a state transition or audit event."))
 
-  (action :resource-flow/resolve-anomaly
-    (:target :resource-flow/AnomalyEvent)
+  (action :resource-flow-supply-chain/flag-anomaly
+    (:target :resource-flow-supply-chain/AnomalyEvent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark an existing anomaly event as resolved after investigation and remediation."))
+    (:meaning "Creates a new anomaly event record when a deviation is detected in the resource flow graph."))
 
-  (action :resource-flow/append-journal-entry
-    (:target :resource-flow/JournalEntry)
+  (action :resource-flow-supply-chain/resolve-anomaly
+    (:target :resource-flow-supply-chain/AnomalyEvent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Append a new immutable entry to the resource flow journal with provenance tracking."))
+    (:meaning "Marks an existing anomaly event as resolved and records resolution notes."))
 
-  (action :resource-flow/capture-graph-snapshot
-    (:target :resource-flow/GraphSnapshot)
+  (action :resource-flow-supply-chain/update-node-status
+    (:target :resource-flow-supply-chain/ResourceFlowNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a point-in-time snapshot of the current resource flow graph state."))
+    (:meaning "Updates the operational status of a resource flow node (active, degraded, offline, decommissioned)."))
 
-  (action :resource-flow/register-kotoba-schema
-    (:target :resource-flow/KotobaRegistryEntry)
+  (action :resource-flow-supply-chain/register-kotoba-schema
+    (:target :resource-flow-supply-chain/KotobaRegistryEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register or update a Kotoba S-form schema definition in the type registry."))
+    (:meaning "Registers a Kotoba S-form schema specification and binds it to an ontology object type."))
 
-  (action :resource-flow/update-node-status
-    (:target :resource-flow/ResourceFlowNode)
+  (action :resource-flow-supply-chain/capture-graph-snapshot
+    (:target :resource-flow-supply-chain/GraphSnapshot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Change the operational status of a resource flow node and trigger a journal entry."))
+    (:meaning "Captures an immutable point-in-time snapshot of the entire resource flow graph for provenance."))
 
 )

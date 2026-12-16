@@ -17,6 +17,18 @@ export namespace resolveAnomaly {
       nullable: false;
       type: 'string';
     };
+    anomalyType: {
+      displayName: 'AnomalyType';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -28,12 +40,6 @@ export namespace resolveAnomaly {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    deviationPercent: {
-      displayName: 'DeviationPercent';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,8 +71,26 @@ export namespace resolveAnomaly {
       nullable: true;
       type: 'boolean';
     };
-    severityLevel: {
-      displayName: 'SeverityLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolvedAt: {
+      displayName: 'ResolvedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    severity: {
+      displayName: 'Severity';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,16 +110,18 @@ export namespace resolveAnomaly {
   };
 
   /**
-   * Mark an existing anomaly event as resolved after investigation and remediation.
+   * Marks an existing anomaly event as resolved and records resolution notes.
    */
   export interface Params {
     readonly affectedNodeId: ActionParam.PrimitiveType<'string'>;
 
+    readonly anomalyType?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly detectedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly deviationPercent?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,7 +133,13 @@ export namespace resolveAnomaly {
 
     readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly severity: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace resolveAnomaly {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an existing anomaly event as resolved after investigation and remediation.
+     * Marks an existing anomaly event as resolved and records resolution notes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveAnomaly.Params,
@@ -132,29 +164,33 @@ export namespace resolveAnomaly {
 }
 
 /**
- * Mark an existing anomaly event as resolved after investigation and remediation.
+ * Marks an existing anomaly event as resolved and records resolution notes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} affectedNodeId
+ * @param {ActionParam.PrimitiveType<"string">} [anomalyType]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} detectedAt
- * @param {ActionParam.PrimitiveType<"double">} [deviationPercent]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"string">} severityLevel
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} severity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface resolveAnomaly extends ActionDefinition<resolveAnomaly.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveAnomaly';
-    description: 'Mark an existing anomaly event as resolved after investigation and remediation.';
+    description: 'Marks an existing anomaly event as resolved and records resolution notes.';
     displayName: 'Resolve Anomaly';
     modifiedEntities: {
       AnomalyEvent: {
